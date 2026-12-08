@@ -2,7 +2,7 @@
 
 Event ticketing website where you pick your **exact seat** on a seat map. When you pick seats, they are **held for 5 minutes** while you pay, so the same seat can never be sold twice, even when many people click at the same moment.
 
-Built with PHP, MySQL, Bootstrap and jQuery. Project Part 3: the web pages from Part 2 are now connected to a real MySQL database, with sessions and cookies.
+Built with PHP, MySQL, custom CSS, and jQuery. Project Part 3: the web pages from Part 2 are now connected to a real MySQL database, with sessions and cookies.
 
 **Contents:** [Test accounts](#test-accounts) · [1. How it was developed](#1-how-the-application-was-developed) · [2. Database structure](#2-database-structure) · [3. Structure of the web pages](#3-structure-of-the-web-pages) · [4. Tools and languages](#4-tools-and-languages-used) · [5. Setup and deployment](#5-required-tools-and-setup-to-deploy) · [Requirement checklist](#part-3-requirement-checklist)
 
@@ -28,7 +28,7 @@ Test card for checkout (simulated, nobody is charged): `4242 4242 4242 4242`, an
 **Architecture (simple MVC, 3 tiers).**
 
 ```
-Browser (HTML + Bootstrap + jQuery)  ->  PHP pages (controller + view)  ->  includes/model.php  ->  MySQL
+Browser (HTML + CSS + jQuery)  ->  PHP pages (controller + view)  ->  includes/model.php  ->  MySQL
 ```
 
 - **Model:** `includes/model.php` is the only place with SQL. Pages call functions like `getEvent()`, `holdSeats()` or `createBooking()`.
@@ -189,7 +189,7 @@ seatsnap/
 │   ├── model.php                 all SQL: the Model of MVC
 │   ├── header.php / footer.php   shared layout
 │   └── event_card.php, admin_nav.php
-├── css/style.css                 our own styles on top of Bootstrap
+├── css/style.css                 custom stylesheet (CSS Grid, Flexbox, responsive layout)
 ├── js/main.js                    popup, regex form validation, countdown
 ├── js/seatmap.js                 seat map (AJAX + JSON, refreshes every 10 s)
 ├── js/checkout.js, admin.js
@@ -206,7 +206,7 @@ seatsnap/
 | Transactions + row locking | `holdSeats()`, `createBooking()`, `cancelBooking()` in `model.php` |
 | Sessions + timeout | `config.php` (login, flash messages, CSRF, 15 min inactivity logout) |
 | Cookies | session cookie + "Remember me" cookie (`login.php`) |
-| Bootstrap | grid, navbar, forms, tables, badges |
+| Custom CSS layout | `css/style.css` (CSS Grid, Flexbox, responsive cards, forms, tables, badges) |
 | jQuery | all JavaScript files |
 | AJAX + JSON | `api/seats.php`, `api/hold.php` |
 | Event handling | seat clicks, drag and drop, live table search |
@@ -225,7 +225,7 @@ seatsnap/
 | Languages | PHP 8, SQL (MySQL dialect), JavaScript, HTML5, CSS3 |
 | Database | MySQL (also works on MariaDB, which is what XAMPP ships) with InnoDB |
 | DB access | PHP PDO with prepared statements |
-| Front-end libraries | Bootstrap 5.3, Bootstrap Icons, jQuery 3.7, Google Fonts (Inter), all loaded from a CDN |
+| Front-end libraries | Custom CSS3 (`css/style.css`), jQuery 3.7, Google Fonts (Inter) |
 | Local server | XAMPP (Apache + MySQL/MariaDB + PHP + phpMyAdmin) |
 | Tools | phpMyAdmin to import the database, Git + GitHub for the repository, a code editor, the browser developer tools |
 
@@ -237,7 +237,7 @@ seatsnap/
 
 - **XAMPP** (Apache, MySQL/MariaDB, PHP 8.0 or newer). On other systems any Apache/Nginx + PHP 8 + MySQL 5.7+/MariaDB 10.4+ works.
 - PHP extension **pdo_mysql** (enabled by default in XAMPP).
-- A modern web browser and an internet connection (Bootstrap, icons, jQuery and the font load from a CDN).
+- A modern web browser and an internet connection (jQuery and the font load from a CDN).
 
 ### Run it locally with XAMPP
 
@@ -280,4 +280,4 @@ seatsnap/
 | - | Login, user profile, password reset, admin page | `login.php`, `profile.php`, `forgot-password.php` + `reset-password.php`, `admin/` |
 | - | README for GitHub with the 5 required sections | this file |
 
-Sample data: 5 users, 4 venues, 5 categories, 6 events, 576 seats, 5 bookings with items and payments, and 6 settings.
+Sample data: 5 users, 4 venues, 5 categories, 9 events, seats, 5 bookings with items and payments, and 6 settings.
