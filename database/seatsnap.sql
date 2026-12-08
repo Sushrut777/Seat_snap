@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 08, 2026 at 02:12 AM
+-- Generation Time: Dec 08, 2026 at 02:51 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -77,8 +77,9 @@ INSERT INTO `bookings` (`booking_id`, `booking_ref`, `user_id`, `event_id`, `tot
 (3, 'SS-P4N6TD', 3, 3, 50.00, 'confirmed', '2026-11-05 20:45:00', 3),
 (4, 'SS-Z9W1LC', 4, 2, 35.00, 'cancelled', '2026-11-08 09:15:00', 4),
 (5, 'SS-B5R7YE', 3, 5, 110.00, 'confirmed', '2026-11-12 13:30:00', 3),
-(6, 'SS-7WAZXY', 2, 4, 10.00, 'confirmed', '2026-12-07 08:17:03', 2),
-(7, 'SS-VP84AS', 2, 2, 20.00, 'confirmed', '2026-12-07 08:18:09', 2);
+(6, 'SS-7WAZXY', 2, 4, 10.00, 'cancelled', '2026-12-07 08:17:03', 2),
+(7, 'SS-VP84AS', 2, 2, 20.00, 'cancelled', '2026-12-07 08:18:09', 2),
+(8, 'SS-CN4FKZ', 2, 8, 32.00, 'confirmed', '2026-12-07 17:22:59', 2);
 
 -- --------------------------------------------------------
 
@@ -110,7 +111,8 @@ INSERT INTO `booking_items` (`item_id`, `booking_id`, `seat_id`, `price`, `creat
 (8, 5, 5021, 55.00, '2026-11-12 13:30:00', 3),
 (9, 5, 5022, 55.00, '2026-11-12 13:30:00', 3),
 (10, 6, 4018, 10.00, '2026-12-07 08:17:03', 2),
-(11, 7, 2093, 20.00, '2026-12-07 08:18:09', 2);
+(11, 7, 2093, 20.00, '2026-12-07 08:18:09', 2),
+(12, 8, 6190, 32.00, '2026-12-07 17:22:59', 2);
 
 -- --------------------------------------------------------
 
@@ -165,17 +167,17 @@ CREATE TABLE `events` (
 --
 
 INSERT INTO `events` (`event_id`, `venue_id`, `category_id`, `title`, `description`, `event_date`, `event_time`, `standard_price`, `premium_price`, `seat_rows`, `seats_per_row`, `poster`, `status`, `created_at`, `created_by`) VALUES
-(1, 1, 1, 'Winter Rock Night', 'Three local rock bands on one stage for a loud winter night. Doors open one hour before the show.', '2026-12-12', '19:30:00', 45.00, 75.00, 8, 12, NULL, 'published', '2026-09-01 10:00:00', 1),
-(2, 4, 2, 'WolfPack vs Thunderbirds', 'WolfPack men\'s basketball home game against UBC. Wear blue and bring your student card.', '2027-01-17', '18:00:00', 20.00, 35.00, 8, 12, NULL, 'published', '2026-09-01 10:00:00', 1),
-(3, 3, 3, 'Stand-Up Comedy Friday', 'Four comedians, one night. Some jokes are for adults only (18+).', '2026-12-04', '20:00:00', 25.00, 40.00, 8, 12, NULL, 'published', '2026-09-01 10:00:00', 1),
-(4, 2, 5, 'TRU Tech Career Fair', 'Meet local tech employers, attend short talks and bring your resume. Front-row seats include the keynote lunch.', '2027-02-05', '10:00:00', 0.00, 10.00, 8, 12, NULL, 'published', '2026-09-01 10:00:00', 1),
-(5, 3, 4, 'The Little Shop Musical', 'A student theatre production with live music. Runs about two hours with one break.', '2027-03-13', '19:00:00', 30.00, 55.00, 8, 12, NULL, 'published', '2026-09-01 10:00:00', 1),
-(6, 2, 1, 'Fall Jazz Evening', 'A relaxed night of jazz standards. (This event is already over, it is here so My Bookings has a past order.)', '2026-10-24', '19:00:00', 28.00, 45.00, 8, 12, NULL, 'published', '2026-09-01 10:00:00', 1),
-(7, 1, 1, 'Neon Nights Synthwave Live', 'An immersive retro-futuristic electronic concert with live analog synthesizers and laser visuals.', '2027-01-22', '20:00:00', 45.00, 85.00, 6, 10, NULL, 'published', '2026-12-07 10:02:50', 1),
-(8, 2, 2, 'Kamloops Blazers vs. Kelowna Rockets', 'Rivalry night hockey showdown at the arena with full concessions and fan giveaways.', '2027-02-05', '19:00:00', 32.00, 68.00, 8, 12, NULL, 'published', '2026-12-07 10:02:50', 1),
-(9, 3, 3, 'Stand-Up Comedy All-Stars Tour', 'Three touring headliners bring a night of sharp observational comedy and crowd work.', '2027-02-19', '21:00:00', 38.00, 65.00, 5, 10, NULL, 'published', '2026-12-07 10:02:50', 1),
-(10, 1, 4, 'AI & Cloud Systems Summit 2027', 'Full-day developer conference covering distributed databases, web security, and modern full-stack architecture.', '2027-03-12', '09:30:00', 55.00, 110.00, 6, 10, NULL, 'published', '2026-12-07 10:02:50', 1),
-(11, 2, 1, 'Acoustic Indie & Folk Showcase', 'Intimate evening featuring four acoustic singer-songwriters performing stripped-back sets.', '2027-04-03', '19:30:00', 29.00, 54.00, 5, 8, NULL, 'published', '2026-12-07 10:02:50', 1);
+(1, 1, 1, 'Winter Rock Night', 'Three local rock bands on one stage for a loud winter night. Doors open one hour before the show.', '2026-12-12', '19:30:00', 45.00, 75.00, 8, 12, 'winter.jpg', 'published', '2026-09-01 10:00:00', 1),
+(2, 4, 2, 'WolfPack vs Thunderbirds', 'WolfPack men\'s basketball home game against UBC. Wear blue and bring your student card.', '2027-01-17', '18:00:00', 20.00, 35.00, 8, 12, 'wolfpack.jpg', 'published', '2026-09-01 10:00:00', 1),
+(3, 3, 3, 'Stand-Up Comedy Friday', 'Four comedians, one night. Some jokes are for adults only (18+).', '2026-12-04', '20:00:00', 25.00, 40.00, 8, 12, 'standup.jpg', 'published', '2026-09-01 10:00:00', 1),
+(4, 2, 5, 'TRU Tech Career Fair', 'Meet local tech employers, attend short talks and bring your resume. Front-row seats include the keynote lunch.', '2027-02-05', '10:00:00', 0.00, 10.00, 8, 12, 'careerfare.jpg', 'published', '2026-09-01 10:00:00', 1),
+(5, 3, 4, 'The Little Shop Musical', 'A student theatre production with live music. Runs about two hours with one break.', '2027-03-13', '19:00:00', 30.00, 55.00, 8, 12, 'littleshop.jpg', 'published', '2026-09-01 10:00:00', 1),
+(6, 2, 1, 'Fall Jazz Evening', 'A relaxed night of jazz standards. (This event is already over, it is here so My Bookings has a past order.)', '2026-10-24', '19:00:00', 28.00, 45.00, 8, 12, 'jazz.jpg', 'published', '2026-09-01 10:00:00', 1),
+(7, 1, 1, 'Neon Nights Synthwave Live', 'An immersive retro-futuristic electronic concert with live analog synthesizers and laser visuals.', '2027-01-22', '20:00:00', 45.00, 85.00, 6, 10, 'neon.jpg', 'published', '2026-12-07 10:02:50', 1),
+(8, 2, 2, 'Kamloops Blazers vs. Kelowna Rockets', 'Rivalry night hockey showdown at the arena with full concessions and fan giveaways.', '2027-02-05', '19:00:00', 32.00, 68.00, 8, 12, 'kamloopsvs.jpg', 'published', '2026-12-07 10:02:50', 1),
+(9, 3, 3, 'Stand-Up Comedy All-Stars Tour', 'Three touring headliners bring a night of sharp observational comedy and crowd work.', '2027-02-19', '21:00:00', 38.00, 65.00, 5, 10, 'standup.jpg', 'published', '2026-12-07 10:02:50', 1),
+(10, 1, 4, 'AI & Cloud Systems Summit 2027', 'Full-day developer conference covering distributed databases, web security, and modern full-stack architecture.', '2027-03-12', '09:30:00', 55.00, 110.00, 6, 10, 'aisummit.jpg', 'published', '2026-12-07 10:02:50', 1),
+(11, 2, 1, 'Acoustic Indie & Folk Showcase', 'Intimate evening featuring four acoustic singer-songwriters performing stripped-back sets.', '2027-04-03', '19:30:00', 29.00, 54.00, 5, 8, 'indie.jpg', 'published', '2026-12-07 10:02:50', 1);
 
 -- --------------------------------------------------------
 
@@ -220,8 +222,9 @@ INSERT INTO `payments` (`payment_id`, `booking_id`, `amount`, `method`, `card_la
 (3, 3, 50.00, 'card', '5100', 'paid', '2026-11-05 20:45:00', 3),
 (4, 4, 35.00, 'card', '4000', 'refunded', '2026-11-08 09:15:00', 4),
 (5, 5, 110.00, 'card', '4242', 'paid', '2026-11-12 13:30:00', 3),
-(6, 6, 10.00, 'card', '1234', 'paid', '2026-12-07 08:17:03', 2),
-(7, 7, 20.00, 'card', '4564', 'paid', '2026-12-07 08:18:09', 2);
+(6, 6, 10.00, 'card', '1234', 'refunded', '2026-12-07 08:17:03', 2),
+(7, 7, 20.00, 'card', '4564', 'refunded', '2026-12-07 08:18:09', 2),
+(8, 8, 32.00, 'card', '4242', 'paid', '2026-12-07 17:22:59', 2);
 
 -- --------------------------------------------------------
 
@@ -435,7 +438,7 @@ INSERT INTO `seats` (`seat_id`, `event_id`, `row_label`, `seat_number`, `price`,
 (2090, 2, 'H', 6, 20.00, 'available', NULL, NULL, '2026-09-01 10:00:00', 1),
 (2091, 2, 'H', 7, 20.00, 'available', NULL, NULL, '2026-09-01 10:00:00', 1),
 (2092, 2, 'H', 8, 20.00, 'available', NULL, NULL, '2026-09-01 10:00:00', 1),
-(2093, 2, 'H', 9, 20.00, 'sold', NULL, NULL, '2026-09-01 10:00:00', 1),
+(2093, 2, 'H', 9, 20.00, 'available', NULL, NULL, '2026-09-01 10:00:00', 1),
 (2094, 2, 'H', 10, 20.00, 'available', NULL, NULL, '2026-09-01 10:00:00', 1),
 (2095, 2, 'H', 11, 20.00, 'held', 4, '2099-01-01 00:00:00', '2026-09-01 10:00:00', 1),
 (2096, 2, 'H', 12, 20.00, 'sold', NULL, NULL, '2026-09-01 10:00:00', 1),
@@ -552,7 +555,7 @@ INSERT INTO `seats` (`seat_id`, `event_id`, `row_label`, `seat_number`, `price`,
 (4015, 4, 'B', 3, 10.00, 'available', NULL, NULL, '2026-09-01 10:00:00', 1),
 (4016, 4, 'B', 4, 10.00, 'available', NULL, NULL, '2026-09-01 10:00:00', 1),
 (4017, 4, 'B', 5, 10.00, 'available', NULL, NULL, '2026-09-01 10:00:00', 1),
-(4018, 4, 'B', 6, 10.00, 'sold', NULL, NULL, '2026-09-01 10:00:00', 1),
+(4018, 4, 'B', 6, 10.00, 'available', NULL, NULL, '2026-09-01 10:00:00', 1),
 (4019, 4, 'B', 7, 10.00, 'available', NULL, NULL, '2026-09-01 10:00:00', 1),
 (4020, 4, 'B', 8, 10.00, 'sold', NULL, NULL, '2026-09-01 10:00:00', 1),
 (4021, 4, 'B', 9, 10.00, 'available', NULL, NULL, '2026-09-01 10:00:00', 1),
@@ -909,15 +912,15 @@ INSERT INTO `seats` (`seat_id`, `event_id`, `row_label`, `seat_number`, `price`,
 (6180, 8, 'B', 12, 68.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
 (6181, 8, 'C', 1, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
 (6182, 8, 'C', 2, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
-(6183, 8, 'C', 3, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
-(6184, 8, 'C', 4, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1);
+(6183, 8, 'C', 3, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1);
 INSERT INTO `seats` (`seat_id`, `event_id`, `row_label`, `seat_number`, `price`, `status`, `held_by`, `hold_expires_at`, `created_at`, `created_by`) VALUES
+(6184, 8, 'C', 4, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
 (6185, 8, 'C', 5, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
 (6186, 8, 'C', 6, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
 (6187, 8, 'C', 7, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
 (6188, 8, 'C', 8, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
 (6189, 8, 'C', 9, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
-(6190, 8, 'C', 10, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
+(6190, 8, 'C', 10, 32.00, 'sold', NULL, NULL, '2026-12-07 10:02:50', 1),
 (6191, 8, 'C', 11, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
 (6192, 8, 'C', 12, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
 (6193, 8, 'D', 1, 32.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
@@ -1291,13 +1294,13 @@ ALTER TABLE `admin_settings`
 -- AUTO_INCREMENT for table `bookings`
 --
 ALTER TABLE `bookings`
-  MODIFY `booking_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `booking_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `booking_items`
 --
 ALTER TABLE `booking_items`
-  MODIFY `item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=12;
+  MODIFY `item_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
 
 --
 -- AUTO_INCREMENT for table `categories`
@@ -1321,7 +1324,7 @@ ALTER TABLE `password_resets`
 -- AUTO_INCREMENT for table `payments`
 --
 ALTER TABLE `payments`
-  MODIFY `payment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `payment_id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
 
 --
 -- AUTO_INCREMENT for table `seats`
