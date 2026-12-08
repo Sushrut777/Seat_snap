@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 07, 2026 at 06:06 PM
+-- Generation Time: Dec 08, 2026 at 02:12 AM
 -- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- PHP Version: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,8 +20,6 @@ SET time_zone = "+00:00";
 --
 -- Database: `seatsnap`
 --
-CREATE DATABASE IF NOT EXISTS `seatsnap` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE `seatsnap`;
 
 -- --------------------------------------------------------
 
@@ -29,7 +27,6 @@ USE `seatsnap`;
 -- Table structure for table `admin_settings`
 --
 
-DROP TABLE IF EXISTS `admin_settings`;
 CREATE TABLE `admin_settings` (
   `setting_id` int(11) NOT NULL,
   `setting_key` varchar(50) NOT NULL,
@@ -59,7 +56,6 @@ INSERT INTO `admin_settings` (`setting_id`, `setting_key`, `setting_value`, `des
 -- Table structure for table `bookings`
 --
 
-DROP TABLE IF EXISTS `bookings`;
 CREATE TABLE `bookings` (
   `booking_id` int(11) NOT NULL,
   `booking_ref` char(9) NOT NULL,
@@ -90,7 +86,6 @@ INSERT INTO `bookings` (`booking_id`, `booking_ref`, `user_id`, `event_id`, `tot
 -- Table structure for table `booking_items`
 --
 
-DROP TABLE IF EXISTS `booking_items`;
 CREATE TABLE `booking_items` (
   `item_id` int(11) NOT NULL,
   `booking_id` int(11) NOT NULL,
@@ -123,7 +118,6 @@ INSERT INTO `booking_items` (`item_id`, `booking_id`, `seat_id`, `price`, `creat
 -- Table structure for table `categories`
 --
 
-DROP TABLE IF EXISTS `categories`;
 CREATE TABLE `categories` (
   `category_id` int(11) NOT NULL,
   `name` varchar(20) NOT NULL,
@@ -148,7 +142,6 @@ INSERT INTO `categories` (`category_id`, `name`, `created_at`, `created_by`) VAL
 -- Table structure for table `events`
 --
 
-DROP TABLE IF EXISTS `events`;
 CREATE TABLE `events` (
   `event_id` int(11) NOT NULL,
   `venue_id` int(11) NOT NULL,
@@ -182,12 +175,7 @@ INSERT INTO `events` (`event_id`, `venue_id`, `category_id`, `title`, `descripti
 (8, 2, 2, 'Kamloops Blazers vs. Kelowna Rockets', 'Rivalry night hockey showdown at the arena with full concessions and fan giveaways.', '2027-02-05', '19:00:00', 32.00, 68.00, 8, 12, NULL, 'published', '2026-12-07 10:02:50', 1),
 (9, 3, 3, 'Stand-Up Comedy All-Stars Tour', 'Three touring headliners bring a night of sharp observational comedy and crowd work.', '2027-02-19', '21:00:00', 38.00, 65.00, 5, 10, NULL, 'published', '2026-12-07 10:02:50', 1),
 (10, 1, 4, 'AI & Cloud Systems Summit 2027', 'Full-day developer conference covering distributed databases, web security, and modern full-stack architecture.', '2027-03-12', '09:30:00', 55.00, 110.00, 6, 10, NULL, 'published', '2026-12-07 10:02:50', 1),
-(11, 2, 1, 'Acoustic Indie & Folk Showcase', 'Intimate evening featuring four acoustic singer-songwriters performing stripped-back sets.', '2027-04-03', '19:30:00', 29.00, 54.00, 5, 8, NULL, 'published', '2026-12-07 10:02:50', 1),
-(12, 1, 1, 'Neon Nights Synthwave Live', 'An immersive retro-futuristic electronic concert with live analog synthesizers and laser visuals.', '2027-01-22', '20:00:00', 45.00, 85.00, 6, 10, NULL, 'published', '2026-12-07 10:03:27', 1),
-(13, 2, 2, 'Kamloops Blazers vs. Kelowna Rockets', 'Rivalry night hockey showdown at the arena with full concessions and fan giveaways.', '2027-02-05', '19:00:00', 32.00, 68.00, 8, 12, NULL, 'published', '2026-12-07 10:03:27', 1),
-(14, 3, 3, 'Stand-Up Comedy All-Stars Tour', 'Three touring headliners bring a night of sharp observational comedy and crowd work.', '2027-02-19', '21:00:00', 38.00, 65.00, 5, 10, NULL, 'published', '2026-12-07 10:03:27', 1),
-(15, 1, 4, 'AI & Cloud Systems Summit 2027', 'Full-day developer conference covering distributed databases, web security, and modern full-stack architecture.', '2027-03-12', '09:30:00', 55.00, 110.00, 6, 10, NULL, 'published', '2026-12-07 10:03:28', 1),
-(16, 2, 1, 'Acoustic Indie & Folk Showcase', 'Intimate evening featuring four acoustic singer-songwriters performing stripped-back sets.', '2027-04-03', '19:30:00', 29.00, 54.00, 5, 8, NULL, 'published', '2026-12-07 10:03:28', 1);
+(11, 2, 1, 'Acoustic Indie & Folk Showcase', 'Intimate evening featuring four acoustic singer-songwriters performing stripped-back sets.', '2027-04-03', '19:30:00', 29.00, 54.00, 5, 8, NULL, 'published', '2026-12-07 10:02:50', 1);
 
 -- --------------------------------------------------------
 
@@ -195,7 +183,6 @@ INSERT INTO `events` (`event_id`, `venue_id`, `category_id`, `title`, `descripti
 -- Table structure for table `password_resets`
 --
 
-DROP TABLE IF EXISTS `password_resets`;
 CREATE TABLE `password_resets` (
   `reset_id` int(11) NOT NULL,
   `user_id` int(11) NOT NULL,
@@ -212,7 +199,6 @@ CREATE TABLE `password_resets` (
 -- Table structure for table `payments`
 --
 
-DROP TABLE IF EXISTS `payments`;
 CREATE TABLE `payments` (
   `payment_id` int(11) NOT NULL,
   `booking_id` int(11) NOT NULL,
@@ -243,7 +229,6 @@ INSERT INTO `payments` (`payment_id`, `booking_id`, `amount`, `method`, `card_la
 -- Table structure for table `seats`
 --
 
-DROP TABLE IF EXISTS `seats`;
 CREATE TABLE `seats` (
   `seat_id` int(11) NOT NULL,
   `event_id` int(11) NOT NULL,
@@ -1144,313 +1129,7 @@ INSERT INTO `seats` (`seat_id`, `event_id`, `row_label`, `seat_number`, `price`,
 (6399, 11, 'E', 5, 29.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
 (6400, 11, 'E', 6, 29.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
 (6401, 11, 'E', 7, 29.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
-(6402, 11, 'E', 8, 29.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1),
-(6403, 12, 'A', 1, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6404, 12, 'A', 2, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6405, 12, 'A', 3, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6406, 12, 'A', 4, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6407, 12, 'A', 5, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6408, 12, 'A', 6, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6409, 12, 'A', 7, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6410, 12, 'A', 8, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6411, 12, 'A', 9, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6412, 12, 'A', 10, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6413, 12, 'B', 1, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6414, 12, 'B', 2, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6415, 12, 'B', 3, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6416, 12, 'B', 4, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6417, 12, 'B', 5, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6418, 12, 'B', 6, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6419, 12, 'B', 7, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6420, 12, 'B', 8, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6421, 12, 'B', 9, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6422, 12, 'B', 10, 85.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6423, 12, 'C', 1, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6424, 12, 'C', 2, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6425, 12, 'C', 3, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6426, 12, 'C', 4, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6427, 12, 'C', 5, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6428, 12, 'C', 6, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6429, 12, 'C', 7, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6430, 12, 'C', 8, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6431, 12, 'C', 9, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6432, 12, 'C', 10, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6433, 12, 'D', 1, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6434, 12, 'D', 2, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6435, 12, 'D', 3, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6436, 12, 'D', 4, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6437, 12, 'D', 5, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6438, 12, 'D', 6, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6439, 12, 'D', 7, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6440, 12, 'D', 8, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6441, 12, 'D', 9, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6442, 12, 'D', 10, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6443, 12, 'E', 1, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6444, 12, 'E', 2, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6445, 12, 'E', 3, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6446, 12, 'E', 4, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6447, 12, 'E', 5, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6448, 12, 'E', 6, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6449, 12, 'E', 7, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6450, 12, 'E', 8, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6451, 12, 'E', 9, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6452, 12, 'E', 10, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6453, 12, 'F', 1, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6454, 12, 'F', 2, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6455, 12, 'F', 3, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6456, 12, 'F', 4, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6457, 12, 'F', 5, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6458, 12, 'F', 6, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6459, 12, 'F', 7, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6460, 12, 'F', 8, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6461, 12, 'F', 9, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6462, 12, 'F', 10, 45.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6463, 13, 'A', 1, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6464, 13, 'A', 2, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6465, 13, 'A', 3, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6466, 13, 'A', 4, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6467, 13, 'A', 5, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6468, 13, 'A', 6, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6469, 13, 'A', 7, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6470, 13, 'A', 8, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6471, 13, 'A', 9, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6472, 13, 'A', 10, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6473, 13, 'A', 11, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6474, 13, 'A', 12, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6475, 13, 'B', 1, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6476, 13, 'B', 2, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6477, 13, 'B', 3, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6478, 13, 'B', 4, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6479, 13, 'B', 5, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6480, 13, 'B', 6, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6481, 13, 'B', 7, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6482, 13, 'B', 8, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6483, 13, 'B', 9, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6484, 13, 'B', 10, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6485, 13, 'B', 11, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6486, 13, 'B', 12, 68.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6487, 13, 'C', 1, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6488, 13, 'C', 2, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6489, 13, 'C', 3, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6490, 13, 'C', 4, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6491, 13, 'C', 5, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6492, 13, 'C', 6, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6493, 13, 'C', 7, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6494, 13, 'C', 8, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6495, 13, 'C', 9, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6496, 13, 'C', 10, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6497, 13, 'C', 11, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6498, 13, 'C', 12, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6499, 13, 'D', 1, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6500, 13, 'D', 2, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6501, 13, 'D', 3, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6502, 13, 'D', 4, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6503, 13, 'D', 5, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6504, 13, 'D', 6, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6505, 13, 'D', 7, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6506, 13, 'D', 8, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6507, 13, 'D', 9, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6508, 13, 'D', 10, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6509, 13, 'D', 11, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6510, 13, 'D', 12, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6511, 13, 'E', 1, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6512, 13, 'E', 2, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6513, 13, 'E', 3, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6514, 13, 'E', 4, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6515, 13, 'E', 5, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6516, 13, 'E', 6, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6517, 13, 'E', 7, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6518, 13, 'E', 8, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6519, 13, 'E', 9, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6520, 13, 'E', 10, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6521, 13, 'E', 11, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6522, 13, 'E', 12, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6523, 13, 'F', 1, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6524, 13, 'F', 2, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6525, 13, 'F', 3, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6526, 13, 'F', 4, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6527, 13, 'F', 5, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6528, 13, 'F', 6, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6529, 13, 'F', 7, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6530, 13, 'F', 8, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6531, 13, 'F', 9, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6532, 13, 'F', 10, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6533, 13, 'F', 11, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6534, 13, 'F', 12, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6535, 13, 'G', 1, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6536, 13, 'G', 2, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6537, 13, 'G', 3, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6538, 13, 'G', 4, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6539, 13, 'G', 5, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6540, 13, 'G', 6, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6541, 13, 'G', 7, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6542, 13, 'G', 8, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6543, 13, 'G', 9, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6544, 13, 'G', 10, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6545, 13, 'G', 11, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6546, 13, 'G', 12, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6547, 13, 'H', 1, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6548, 13, 'H', 2, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6549, 13, 'H', 3, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6550, 13, 'H', 4, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6551, 13, 'H', 5, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6552, 13, 'H', 6, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6553, 13, 'H', 7, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6554, 13, 'H', 8, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6555, 13, 'H', 9, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6556, 13, 'H', 10, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6557, 13, 'H', 11, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6558, 13, 'H', 12, 32.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6559, 14, 'A', 1, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6560, 14, 'A', 2, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6561, 14, 'A', 3, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6562, 14, 'A', 4, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6563, 14, 'A', 5, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6564, 14, 'A', 6, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6565, 14, 'A', 7, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6566, 14, 'A', 8, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6567, 14, 'A', 9, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6568, 14, 'A', 10, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6569, 14, 'B', 1, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6570, 14, 'B', 2, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6571, 14, 'B', 3, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6572, 14, 'B', 4, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6573, 14, 'B', 5, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6574, 14, 'B', 6, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6575, 14, 'B', 7, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6576, 14, 'B', 8, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6577, 14, 'B', 9, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6578, 14, 'B', 10, 65.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6579, 14, 'C', 1, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6580, 14, 'C', 2, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6581, 14, 'C', 3, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6582, 14, 'C', 4, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6583, 14, 'C', 5, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6584, 14, 'C', 6, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6585, 14, 'C', 7, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6586, 14, 'C', 8, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6587, 14, 'C', 9, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6588, 14, 'C', 10, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6589, 14, 'D', 1, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6590, 14, 'D', 2, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6591, 14, 'D', 3, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6592, 14, 'D', 4, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6593, 14, 'D', 5, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:27', 1),
-(6594, 14, 'D', 6, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6595, 14, 'D', 7, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6596, 14, 'D', 8, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6597, 14, 'D', 9, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6598, 14, 'D', 10, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6599, 14, 'E', 1, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6600, 14, 'E', 2, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6601, 14, 'E', 3, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6602, 14, 'E', 4, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6603, 14, 'E', 5, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6604, 14, 'E', 6, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6605, 14, 'E', 7, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6606, 14, 'E', 8, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6607, 14, 'E', 9, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6608, 14, 'E', 10, 38.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6609, 15, 'A', 1, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6610, 15, 'A', 2, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6611, 15, 'A', 3, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6612, 15, 'A', 4, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6613, 15, 'A', 5, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6614, 15, 'A', 6, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6615, 15, 'A', 7, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6616, 15, 'A', 8, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6617, 15, 'A', 9, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6618, 15, 'A', 10, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6619, 15, 'B', 1, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6620, 15, 'B', 2, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6621, 15, 'B', 3, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6622, 15, 'B', 4, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6623, 15, 'B', 5, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6624, 15, 'B', 6, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6625, 15, 'B', 7, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6626, 15, 'B', 8, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6627, 15, 'B', 9, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6628, 15, 'B', 10, 110.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6629, 15, 'C', 1, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6630, 15, 'C', 2, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6631, 15, 'C', 3, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6632, 15, 'C', 4, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6633, 15, 'C', 5, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6634, 15, 'C', 6, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6635, 15, 'C', 7, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6636, 15, 'C', 8, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6637, 15, 'C', 9, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6638, 15, 'C', 10, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6639, 15, 'D', 1, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6640, 15, 'D', 2, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6641, 15, 'D', 3, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6642, 15, 'D', 4, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6643, 15, 'D', 5, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6644, 15, 'D', 6, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6645, 15, 'D', 7, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6646, 15, 'D', 8, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6647, 15, 'D', 9, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6648, 15, 'D', 10, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6649, 15, 'E', 1, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6650, 15, 'E', 2, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6651, 15, 'E', 3, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6652, 15, 'E', 4, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6653, 15, 'E', 5, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6654, 15, 'E', 6, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6655, 15, 'E', 7, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6656, 15, 'E', 8, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6657, 15, 'E', 9, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6658, 15, 'E', 10, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6659, 15, 'F', 1, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6660, 15, 'F', 2, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6661, 15, 'F', 3, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6662, 15, 'F', 4, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6663, 15, 'F', 5, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6664, 15, 'F', 6, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6665, 15, 'F', 7, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6666, 15, 'F', 8, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6667, 15, 'F', 9, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6668, 15, 'F', 10, 55.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6669, 16, 'A', 1, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6670, 16, 'A', 2, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6671, 16, 'A', 3, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6672, 16, 'A', 4, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6673, 16, 'A', 5, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6674, 16, 'A', 6, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6675, 16, 'A', 7, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6676, 16, 'A', 8, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6677, 16, 'B', 1, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6678, 16, 'B', 2, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6679, 16, 'B', 3, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6680, 16, 'B', 4, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6681, 16, 'B', 5, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6682, 16, 'B', 6, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6683, 16, 'B', 7, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6684, 16, 'B', 8, 54.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6685, 16, 'C', 1, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6686, 16, 'C', 2, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6687, 16, 'C', 3, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6688, 16, 'C', 4, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6689, 16, 'C', 5, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6690, 16, 'C', 6, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6691, 16, 'C', 7, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6692, 16, 'C', 8, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6693, 16, 'D', 1, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6694, 16, 'D', 2, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6695, 16, 'D', 3, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6696, 16, 'D', 4, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6697, 16, 'D', 5, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6698, 16, 'D', 6, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6699, 16, 'D', 7, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6700, 16, 'D', 8, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6701, 16, 'E', 1, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6702, 16, 'E', 2, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6703, 16, 'E', 3, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6704, 16, 'E', 4, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6705, 16, 'E', 5, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6706, 16, 'E', 6, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6707, 16, 'E', 7, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1),
-(6708, 16, 'E', 8, 29.00, 'available', NULL, NULL, '2026-12-07 10:03:28', 1);
+(6402, 11, 'E', 8, 29.00, 'available', NULL, NULL, '2026-12-07 10:02:50', 1);
 
 -- --------------------------------------------------------
 
@@ -1458,7 +1137,6 @@ INSERT INTO `seats` (`seat_id`, `event_id`, `row_label`, `seat_number`, `price`,
 -- Table structure for table `users`
 --
 
-DROP TABLE IF EXISTS `users`;
 CREATE TABLE `users` (
   `user_id` int(11) NOT NULL,
   `full_name` varchar(50) NOT NULL,
@@ -1488,7 +1166,6 @@ INSERT INTO `users` (`user_id`, `full_name`, `email`, `phone`, `password_hash`, 
 -- Table structure for table `venues`
 --
 
-DROP TABLE IF EXISTS `venues`;
 CREATE TABLE `venues` (
   `venue_id` int(11) NOT NULL,
   `name` varchar(100) NOT NULL,
